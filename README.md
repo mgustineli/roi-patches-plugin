@@ -4,6 +4,8 @@ A [FiftyOne](https://github.com/voxel51/fiftyone) plugin that tiles images into 
 
 Instead of saving physical cropped files, the plugin leverages FiftyOne's native [`to_patches()`](https://docs.voxel51.com/user_guide/using_views.html#patches) mechanism — it adds bounding box detections representing grid tiles to each sample, then switches to a patches view where FiftyOne handles the visual cropping automatically.
 
+![gif](roi-patches-plugin.gif)
+
 ## Installation
 
 ```shell
