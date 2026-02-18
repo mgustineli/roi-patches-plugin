@@ -2,7 +2,7 @@
 
 A [FiftyOne](https://github.com/voxel51/fiftyone) plugin that tiles images into a configurable grid of ROI (Region of Interest) patches for region-based analysis.
 
-Instead of saving physical cropped files, the plugin leverages FiftyOne's native [`to_patches()`](https://docs.voxel51.com/user_guide/using_views.html#patches) mechanism — it adds bounding box detections representing grid tiles to each sample, then switches to a patches view where FiftyOne handles the visual cropping automatically.
+Instead of saving physical cropped files, the plugin leverages FiftyOne's native [`to_patches()`](https://docs.voxel51.com/user_guide/using_views.html#patches) mechanism — it adds bounding box detections representing grid tiles to each sample. After creation, select the patches field via the **Patches** button to view the individual cropped tiles.
 
 ![gif](roi-patches-plugin.gif)
 
@@ -31,12 +31,11 @@ Removes an ROI patches field from the dataset. Select any existing Detections fi
 ## Usage
 
 1. Open the FiftyOne App and load a dataset
-2. Press `Ctrl+/` (or `Cmd+/`) to open the operator search
-3. Search for **"Create ROI patches"**
-4. Configure the grid and click **Schedule**
-5. To view patches, click the **Patches** button in the App toolbar and select your field
+2. Open the operator search and look for **"Create ROI patches"**
+3. Configure the grid and click **Schedule**
+4. Once complete, click the **Patches** button in the App toolbar and select your field to view the individual tiles
 
-To remove patches, search for **"Clear ROI patches"** and select the field to delete.
+To remove patches, open the operator search and look for **"Clear ROI patches"**, then select the field to delete.
 
 ## How It Works
 
