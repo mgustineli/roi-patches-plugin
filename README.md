@@ -19,7 +19,6 @@ Tiles images into a grid of ROI patches.
 - **Rows / Columns** — grid dimensions (1-20)
 - **Overlap %** — overlap between adjacent tiles (0-90%)
 - **Field name** — sample field to store the detections (default: `roi_patches`)
-- **Switch to patches view** — automatically switch after creation
 
 Supports delegated execution (schedule on builtin) for large datasets.
 

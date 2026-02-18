@@ -9,11 +9,8 @@ Operators:
     - ClearROIPatches: Remove ROI patch fields from a dataset
 """
 
-import json
-
 import fiftyone as fo
 import fiftyone.operators as foo
-from bson import json_util
 from fiftyone.operators import types
 
 
@@ -68,11 +65,6 @@ def compute_roi_grid(rows, cols, overlap_pct):
             )
 
     return patches
-
-
-def serialize_view(view):
-    """Serialize a FiftyOne view for use with ctx.trigger("set_view")."""
-    return json.loads(json_util.dumps(view._serialize()))
 
 
 class CreateROIPatches(foo.Operator):
@@ -164,13 +156,6 @@ class CreateROIPatches(foo.Operator):
             types.Notice(label=preview),
         )
 
-        inputs.bool(
-            "switch_to_patches",
-            default=True,
-            label="Switch to patches view",
-            description=("Automatically switch to the patches view after creation"),
-        )
-
         return types.Property(inputs, view=types.View(label="Create ROI patches"))
 
     def execute(self, ctx):
@@ -178,7 +163,6 @@ class CreateROIPatches(foo.Operator):
         cols = max(1, min(int(ctx.params["cols"]), 20))
         overlap_pct = max(0, min(int(ctx.params["overlap_pct"]), 90))
         field_name = ctx.params["field_name"]
-        switch_to_patches = ctx.params.get("switch_to_patches", True)
 
         target_view = ctx.target_view()
 
@@ -205,11 +189,6 @@ class CreateROIPatches(foo.Operator):
             sample[field_name] = fo.Detections(detections=detections)
 
         ctx.trigger("reload_dataset")
-
-        # Optionally switch to patches view
-        if switch_to_patches:
-            patches_view = ctx.dataset.to_patches(field_name)
-            ctx.trigger("set_view", params={"view": serialize_view(patches_view)})
 
 
 class ClearROIPatches(foo.Operator):
