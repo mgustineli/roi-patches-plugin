@@ -1,4 +1,4 @@
-name: "@voxel51/roi-patches"
+name: "@mgustineli/roi-patches"
 description: Tile images into a grid of ROI patches for region-based analysis
 version: 1.0.0
 fiftyone:
